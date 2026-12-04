@@ -29,8 +29,14 @@ jobs:
       - name: Build frontend
         run: node scripts/build-frontend.cjs
 
-      - name: Build main process
-        run: node -e "require('node:fs').rmSync('dist', { recursive: true, force: true })" && npx tsc && node scripts/copy-runtime-assets.cjs
+      - name: Clean dist
+        run: node -e "require('node:fs').rmSync('dist', { recursive: true, force: true })"
+
+      - name: Compile TypeScript
+        run: npx tsc
+
+      - name: Copy runtime assets
+        run: node scripts/copy-runtime-assets.cjs
 
       - name: Build Windows installer
         run: npx electron-builder --win --x64 --publish never
