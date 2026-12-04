@@ -62,7 +62,7 @@ export function buildOpenApi(routes: readonly ApiRoute[]) {
   }
   return {
     openapi: '3.0.3',
-    info: { title: 'FloCafe integration API', version: '1' },
+    info: { title: 'CnrPOS integration API', version: '1' },
     servers: [{ url: INTEGRATION_API_BASE }],
     security: [{ apiKey: [] }],
     paths,

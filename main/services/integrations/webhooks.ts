@@ -501,7 +501,7 @@ async function attempt(
       url,
       {
         'Content-Type': 'application/json',
-        'User-Agent': 'FloCafe-Webhooks/1',
+        'User-Agent': 'CnrPOS-Webhooks/1',
         'X-Flo-Webhook-Id': row.event_id,
         'X-Flo-Timestamp': String(timestamp),
         'X-Flo-Signature': signWebhook(secret, timestamp, row.payload_json),

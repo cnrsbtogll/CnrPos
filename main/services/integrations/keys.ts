@@ -44,7 +44,7 @@ export type VerifiedKey = {
 const lastUsedWrites = new Map<string, number>();
 
 function hashKey(key: string): Buffer {
-  return createHmac('sha256', key).update('FloCafe integration key verifier').digest();
+  return createHmac('sha256', key).update('CnrPOS integration key verifier').digest();
 }
 
 function parseScopes(raw: string): IntegrationScope[] {

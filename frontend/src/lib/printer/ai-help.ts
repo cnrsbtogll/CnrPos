@@ -19,13 +19,18 @@ const SUPPORT_WHATSAPP_URL = 'https://chat.whatsapp.com/LxHobzv6d2X81NzrVfMjzo?m
 async function resolveAppContext(): Promise<string> {
   try {
     const info = await window.electronAPI?.getAppInfo?.();
-    if (info && 'version' in info) return `FloCafe ${info.version} on ${info.platform}`;
-  } catch { /* best-effort only */ }
-  return 'FloCafe (desktop app)';
+    if (info && 'version' in info) return `CnrPOS ${info.version} on ${info.platform}`;
+  } catch {
+    /* best-effort only */
+  }
+  return 'CnrPOS (desktop app)';
 }
 
 /** Builds the prompt copied to the clipboard for AI hand-off on a printer failure. */
-export async function buildPrinterDiagnosticPrompt(message: string, technicalDetail?: string): Promise<string> {
+export async function buildPrinterDiagnosticPrompt(
+  message: string,
+  technicalDetail?: string,
+): Promise<string> {
   const context = await resolveAppContext();
   const lines = [
     `I'm using ${context}, an open-source restaurant point-of-sale app, and a printer job just failed:`,
@@ -37,15 +42,18 @@ export async function buildPrinterDiagnosticPrompt(message: string, technicalDet
   }
   lines.push(
     '',
-    `FloCafe's printer troubleshooting guide: ${TROUBLESHOOTING_URL}`,
+    `CnrPOS's printer troubleshooting guide: ${TROUBLESHOOTING_URL}`,
     '',
-    `Please help me diagnose and fix it. If it turns out to need FloCafe support directly, tell me to email ${SUPPORT_EMAIL} or ask in the FloCafe WhatsApp community: ${SUPPORT_WHATSAPP_URL}.`,
+    `Please help me diagnose and fix it. If it turns out to need CnrPOS support directly, tell me to email ${SUPPORT_EMAIL} or ask in the CnrPOS WhatsApp community: ${SUPPORT_WHATSAPP_URL}.`,
   );
   return lines.join('\n');
 }
 
 /** Copies the diagnostic prompt to the clipboard. Returns whether it succeeded. */
-export async function copyPrinterDiagnostic(message: string, technicalDetail?: string): Promise<boolean> {
+export async function copyPrinterDiagnostic(
+  message: string,
+  technicalDetail?: string,
+): Promise<boolean> {
   try {
     const prompt = await buildPrinterDiagnosticPrompt(message, technicalDetail);
     await navigator.clipboard.writeText(prompt);

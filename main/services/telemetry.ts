@@ -210,13 +210,13 @@ async function sendEventImpl(
     }
     const ok = response.ok;
     if (!ok) {
-      log.debug(`[Flo] telemetry rejected with HTTP ${response.status}`);
+      log.debug(`[CnrPOS] telemetry rejected with HTTP ${response.status}`);
     }
     await response.body?.cancel().catch(() => {});
     return ok;
   } catch (e) {
     // Telemetry must never disrupt the app or surface to the user.
-    log.debug('[Flo] telemetry send failed (non-fatal):', e);
+    log.debug('[CnrPOS] telemetry send failed (non-fatal):', e);
     return false;
   }
 }

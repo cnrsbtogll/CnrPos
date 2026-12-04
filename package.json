@@ -1,7 +1,7 @@
 {
-  "name": "flo-desktop",
-  "version": "3.15.6",
-  "description": "Free, open-source, offline-first restaurant POS with KDS, SQLite, and thermal printer support.",
+  "name": "cnrpos-desktop",
+  "version": "1.0.0",
+  "description": "CnrPOS - Modern Restoran Yönetim Sistemi. KDS, SQLite ve termal yazıcı desteği.",
   "engines": {
     "node": ">=22.12.0"
   },
@@ -444,12 +444,12 @@
     "@types/supertest": "^7.2.1",
     "@types/ws": "^8.18.2",
     "cross-env": "10.1.0",
-    "electron": "^45.5.0",
+    "electron": "^45.6.1",
     "electron-builder": "^26.18.0",
     "esbuild": "~0.28.0",
     "husky": "9.1.7",
     "js-yaml": "^5.5.0",
-    "lint-staged": "17.6.3",
+    "lint-staged": "15.2.11",
     "markdownlint-cli2": "^0.24.2",
     "node-abi": "^4.40.0",
     "oxfmt": "0.80.0",
@@ -480,8 +480,8 @@
     "ws": "^8.23.1"
   },
   "build": {
-    "appId": "com.flo.desktop",
-    "productName": "Flo Cafe",
+    "appId": "com.cnrpos.desktop",
+    "productName": "CnrPOS",
     "icon": "assets/icon-512.png",
     "afterPack": "scripts/afterPack.js",
     "asar": true,
@@ -530,15 +530,15 @@
         }
       ],
       "icon": "assets/icon.ico",
-      "artifactName": "flocafe-${version}-win-${arch}.${ext}"
+      "artifactName": "cnrpos-${version}-win-${arch}.${ext}"
     },
     "appx": {
-      "applicationId": "FloCafe",
+      "applicationId": "CnrPOS",
       "backgroundColor": "#1e1e2e",
-      "publisherDisplayName": "Codify Apps Private Limited",
-      "identityName": "CodifyAppsPrivateLimited.FloCafe",
+      "publisherDisplayName": "CnrPOS",
+      "identityName": "CnrPOS.CnrPOS",
       "publisher": "CN=34AFD24D-EC88-44B8-B309-08BB8A6BB5F7",
-      "displayName": "Flo Cafe",
+      "displayName": "CnrPOS",
       "languages": [
         "en-US"
       ]
@@ -568,9 +568,9 @@
       "hardenedRuntime": true,
       "gatekeeperAssess": false,
       "notarize": true,
-      "artifactName": "flocafe-${version}-mac-${arch}.${ext}",
+      "artifactName": "cnrpos-${version}-mac-${arch}.${ext}",
       "extendInfo": {
-        "NSLocalNetworkUsageDescription": "Flo Cafe connects to thermal printers, KDS displays, and the Waiter & Table Terminal on your local network.",
+        "NSLocalNetworkUsageDescription": "CnrPOS connects to thermal printers, KDS displays, and the Waiter & Table Terminal on your local network.",
         "NSBonjourServices": [
           "_http._tcp",
           "_pdl-datastream._tcp",
@@ -591,7 +591,7 @@
       "type": "distribution",
       "extendInfo": {
         "ITSAppUsesNonExemptEncryption": false,
-        "NSLocalNetworkUsageDescription": "Flo Cafe connects to thermal printers, KDS displays, and the Waiter & Table Terminal on your local network.",
+        "NSLocalNetworkUsageDescription": "CnrPOS connects to thermal printers, KDS displays, and the Waiter & Table Terminal on your local network.",
         "NSBonjourServices": [
           "_http._tcp",
           "_pdl-datastream._tcp",

@@ -193,7 +193,7 @@ router.get('/export', requirePermission('database.manage'), (req: Request, res: 
     recordStandaloneAudit({ action: 'database.exported', details: { format: 'json' } });
     res.json({
       version: 1,
-      app: 'FloDesktop',
+      app: 'CnrPOS',
       exported_at: new Date().toISOString(),
       schema_version: String(getCurrentSchemaVersion()),
       redacted_fields: result.redactedFields,

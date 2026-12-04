@@ -290,7 +290,7 @@ export function registerIpcHandlers(
       const result = await dialog.showSaveDialog({
         defaultPath: path.join(
           app.getPath('documents'),
-          `${isDemoMode() ? DEMO_FILE_PREFIX : ''}flo-backup-${timestamp}.db`,
+          `${isDemoMode() ? DEMO_FILE_PREFIX : ''}cnrpos-backup-${timestamp}.db`,
         ),
         filters: [{ name: 'SQLite Database', extensions: ['db'] }],
       });
@@ -356,7 +356,7 @@ export function registerIpcHandlers(
         return {
           success: false,
           error:
-            'Invalid backup file: missing schema version metadata. This backup may have been created with an older version of FloDesktop.',
+            'Invalid backup file: missing schema version metadata. This backup may have been created with an older version of CnrPOS.',
         };
       }
 

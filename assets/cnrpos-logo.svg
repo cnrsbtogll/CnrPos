@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+  <defs>
+    <linearGradient id="topArmGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#2B3FFE;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1A2FE8;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#3B4FFF;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2233EE;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="bottomArmGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#4455FF;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2B3FFE;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="innerShadowGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a28cc;stop-opacity:0.85" />
+      <stop offset="100%" style="stop-color:#2233dd;stop-opacity:0.7" />
+    </linearGradient>
+  </defs>
+
+  <!-- Main C body arc -->
+  <path d="
+    M 720 155
+    C 650 115, 570 90, 480 90
+    C 270 90, 100 265, 100 490
+    C 100 715, 270 890, 480 890
+    C 570 890, 650 865, 720 825
+    L 630 740
+    C 580 770, 535 785, 480 785
+    C 330 785, 205 652, 205 490
+    C 205 328, 330 195, 480 195
+    C 535 195, 580 210, 630 240
+    Z
+  " fill="url(#bodyGrad)" />
+
+  <!-- Top arm sharp blade shape -->
+  <path d="
+    M 720 155
+    L 630 240
+    C 620 232, 608 225, 596 219
+    L 750 108
+    Z
+  " fill="url(#topArmGrad)" opacity="0.95"/>
+
+  <!-- Top arm outer -->
+  <path d="
+    M 750 108
+    L 596 219
+    C 575 208, 550 199, 525 193
+    L 700 65
+    Z
+  " fill="url(#topArmGrad)" />
+
+  <!-- Inner fold shadow on top arm -->
+  <path d="
+    M 630 240
+    C 620 232, 608 225, 596 219
+    L 525 193
+    C 530 200, 535 208, 538 218
+    C 548 250, 545 282, 528 308
+    Z
+  " fill="url(#innerShadowGrad)" />
+
+  <!-- Bottom arm sharp blade shape -->
+  <path d="
+    M 720 825
+    L 630 740
+    C 620 748, 608 755, 596 761
+    L 750 872
+    Z
+  " fill="url(#bottomArmGrad)" opacity="0.95"/>
+
+  <!-- Bottom arm outer -->
+  <path d="
+    M 750 872
+    L 596 761
+    C 575 772, 550 781, 525 787
+    L 700 915
+    Z
+  " fill="url(#bottomArmGrad)" />
+
+  <!-- Inner fold shadow on bottom arm -->
+  <path d="
+    M 630 740
+    C 620 748, 608 755, 596 761
+    L 525 787
+    C 530 780, 535 772, 538 762
+    C 548 730, 545 698, 528 672
+    Z
+  " fill="url(#innerShadowGrad)" />
+
+</svg>

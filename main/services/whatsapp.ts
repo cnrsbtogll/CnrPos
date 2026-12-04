@@ -4000,7 +4000,7 @@ export function formatStoredZReportWhatsAppMessage(
   const businessName =
     (options?.businessName !== undefined
       ? options.businessName
-      : (getSettingValue('business_name') ?? '')) || 'FloCafe';
+      : (getSettingValue('business_name') ?? '')) || 'CnrPOS';
 
   let closedByName = options?.closedByName;
   if (!closedByName) {

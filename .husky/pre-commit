@@ -1,3 +1,26 @@
 # Optional local convenience: format staged files and lint each package's lint scope.
 # Bypass with "git commit --no-verify"; CI re-checks the same scopes authoritatively.
+
+# Fix PATH for macOS: GUI apps and some git clients launch hooks without a full shell profile,
+# so nvm-managed node binaries are missing. Load nvm silently if available.
+export NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
+# shellcheck disable=SC1091
+[ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh" --no-use
+
+# Resolve the active node version: prefer the directory node is already in (fast path),
+# then fall through nvm's "node" alias chain to the latest installed version.
+if ! command -v node >/dev/null 2>&1; then
+  _NVM_NODE_VERSION=$(cat "$NVM_DIR/alias/default" 2>/dev/null)
+  # Follow alias indirection (default -> node -> lts/... -> actual version)
+  for _ in 1 2 3; do
+    _RESOLVED=$(cat "$NVM_DIR/alias/$_NVM_NODE_VERSION" 2>/dev/null) && _NVM_NODE_VERSION="$_RESOLVED" || break
+  done
+  # Strip leading 'v' if present, then find the matching installed version directory
+  _NVM_BIN=$(ls -d "$NVM_DIR/versions/node/${_NVM_NODE_VERSION%/}"*/bin 2>/dev/null | sort -V | tail -1)
+  [ -n "$_NVM_BIN" ] && export PATH="$_NVM_BIN:$PATH"
+fi
+
+# Homebrew / system node fallback
+export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+
 lint-staged

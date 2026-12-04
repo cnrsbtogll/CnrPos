@@ -28,13 +28,13 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Flo',
-  description: 'Smart Point of Sale for restaurants',
+  title: 'CnrPOS',
+  description: 'Modern Restoran Yönetim Sistemi',
   manifest: '/manifest.json',
   appleWebApp: {
     capable: true,
     statusBarStyle: 'default',
-    title: 'Flo',
+    title: 'CnrPOS',
   },
   icons: {
     icon: [

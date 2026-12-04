@@ -2081,7 +2081,7 @@ export const SETTINGS_SEARCH_CATALOG: readonly SettingsSearchEntry[] = [
     tab: 'about',
     groupLabelKey: 'navGroupAccount',
     tabLabelKey: 'tabAbout',
-    titleKey: 'aboutFloCafe',
+    titleKey: 'aboutCnrPOS',
     hintKey: 'aboutDescription',
     extraKeys: ['tabAbout', 'aboutWebsite', 'aboutGithub'],
     keywords: [

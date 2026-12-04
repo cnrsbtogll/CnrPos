@@ -14,8 +14,8 @@ if (process.env.FLO_E2E_USER_DATA_DIR) {
   app.setPath('userData', path.resolve(process.env.FLO_E2E_USER_DATA_DIR));
 } else if (process.platform === 'linux') {
   // Set explicit paths on Linux to avoid temporary mount directories.
-  app.name = 'flo-desktop';
-  app.setPath('userData', path.join(os.homedir(), '.config', 'flo-desktop'));
+  app.name = 'cnrpos-desktop';
+  app.setPath('userData', path.join(os.homedir(), '.config', 'cnrpos-desktop'));
 }
 
 // Locked on the live directory in both modes, so only one instance runs.

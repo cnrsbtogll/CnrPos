@@ -1,7 +1,7 @@
 {
-  "name": "Flo",
-  "short_name": "Flo",
-  "description": "Smart Point of Sale for restaurants, salons, and retail",
+  "name": "CnrPOS",
+  "short_name": "CnrPOS",
+  "description": "Modern Restoran Yönetim Sistemi",
   "start_url": "/dashboard",
   "display": "standalone",
   "background_color": "#ffffff",

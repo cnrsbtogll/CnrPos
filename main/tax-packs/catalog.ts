@@ -209,7 +209,7 @@ async function fetchText(
   try {
     response = await fetchImpl(url, {
       headers: {
-        'User-Agent': 'FloCafe-Tax-Pack-Manager',
+        'User-Agent': 'CnrPOS-Tax-Pack-Manager',
         Accept: 'application/json',
         ...headers,
       },

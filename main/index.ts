@@ -947,10 +947,10 @@ function createWindow(): void {
 
     if (isSafeExternalUrl(url)) {
       openExternal(url).catch((err) =>
-        console.warn('[Flo] Failed to open external URL:', err?.message || err),
+        console.warn('[CnrPOS] Failed to open external URL:', err?.message || err),
       );
     } else {
-      console.warn('[Flo] Blocked unsafe external URL scheme:', url);
+      console.warn('[CnrPOS] Blocked unsafe external URL scheme:', url);
     }
     return { action: 'deny' };
   });
@@ -1251,7 +1251,7 @@ function createTray(): void {
         },
       ]);
 
-      tray.setToolTip(`${isDemoMode() ? DEMO_TITLE_PREFIX : ''}Flo Cafe`);
+      tray.setToolTip(`${isDemoMode() ? DEMO_TITLE_PREFIX : ''}CnrPOS`);
       tray.setContextMenu(linuxMenu);
       // Single-click also shows the window on Linux (no double-click standard).
       tray.on('click', () => {
@@ -1325,7 +1325,7 @@ function startMdns(): void {
       name: 'Flo',
       type: 'http',
       port: getServerPort(),
-      host: 'flo', // resolves as flo.local on the LAN
+      host: 'cnrpos', // resolves as cnrpos.local on the LAN
       txt: {
         version: app.getVersion(),
         ...(isDemoMode() ? { demo: '1' } : {}),
@@ -1338,16 +1338,16 @@ function startMdns(): void {
     });
     const ip = getLocalIP();
     console.log(
-      `[mDNS] Advertising flo.local:${getServerPort()}  (IP fallback: http://${ip}:${getServerPort()})`,
+      `[mDNS] Advertising cnrpos.local:${getServerPort()}  (IP fallback: http://${ip}:${getServerPort()})`,
     );
     console.log(
-      `[mDNS] KDS available at http://flo.local:${getKdsPort()}  (IP fallback: http://${ip}:${getKdsPort()})`,
+      `[mDNS] KDS available at http://cnrpos.local:${getKdsPort()}  (IP fallback: http://${ip}:${getKdsPort()})`,
     );
     console.log(
-      `[mDNS] Server App available at http://flo.local:${getServerAppPort()}  (IP fallback: http://${ip}:${getServerAppPort()})`,
+      `[mDNS] Server App available at http://cnrpos.local:${getServerAppPort()}  (IP fallback: http://${ip}:${getServerAppPort()})`,
     );
     if (getHttpsPort()) {
-      console.log(`[mDNS] Secure POS available at https://flo.local:${getHttpsPort()}`);
+      console.log(`[mDNS] Secure POS available at https://cnrpos.local:${getHttpsPort()}`);
     }
   } catch (err) {
     console.warn('[mDNS] Could not start Bonjour:', err);
@@ -1571,7 +1571,7 @@ function createMenu(): void {
       label: 'Window',
       submenu: [
         {
-          label: 'Flo Cafe',
+          label: 'CnrPOS',
           click: () => {
             if (showMainWindow()) mainWindow?.focus();
           },
@@ -1627,7 +1627,7 @@ function showAbout(): void {
   dialog.showMessageBox({
     type: 'info',
     title: 'About Flo',
-    message: 'Flo Cafe',
+    message: 'CnrPOS',
     detail: [
       `Version: ${app.getVersion()}`,
       `Electron: ${process.versions.electron}`,
@@ -1636,9 +1636,9 @@ function showAbout(): void {
       'A self-hosted, offline-first Point of Sale system.',
       'Your data stays yours.',
       '',
-      `POS URL: http://flo.local:${getServerPort()}`,
-      `KDS URL: http://flo.local:${kdsPort}`,
-      `Server App URL: http://flo.local:${serverAppPort}`,
+      `POS URL: http://cnrpos.local:${getServerPort()}`,
+      `KDS URL: http://cnrpos.local:${kdsPort}`,
+      `Server App URL: http://cnrpos.local:${serverAppPort}`,
       '',
       `KDS IP fallback: http://${ip}:${kdsPort}`,
       `Server App IP fallback: http://${ip}:${serverAppPort}`,
@@ -1653,12 +1653,12 @@ async function initialize(): Promise<void> {
     log.info('[Lifecycle] Runtime is starting');
     try {
       if (isShutdownRequested()) return;
-      console.log('[Flo] Initializing...');
+      console.log('[CnrPOS] Initializing...');
 
       await showStatus('starting');
       await showStatus('checking');
       await waitForPaint();
-      console.log('[Flo] Initializing database...');
+      console.log('[CnrPOS] Initializing database...');
       initDatabase();
       autoRepairSchemaDrift();
       if (isDemoMode()) applyDemoSeed();
@@ -1674,7 +1674,7 @@ async function initialize(): Promise<void> {
       }
       await showStatus('services');
 
-      console.log('[Flo] Starting local server...');
+      console.log('[CnrPOS] Starting local server...');
       await startServer();
       if (isShutdownRequested()) return;
 
@@ -1692,11 +1692,11 @@ async function initialize(): Promise<void> {
       if (process.env.FLO_E2E_SKIP_OPTIONAL_NETWORK !== '1') gatewayConnector.start();
       localBackup.start();
 
-      console.log('[Flo] Starting KDS server on port 3002...');
+      console.log('[CnrPOS] Starting KDS server on port 3002...');
       await startKdsServer();
       if (isShutdownRequested()) return;
 
-      console.log('[Flo] Starting Server App on port 3003...');
+      console.log('[CnrPOS] Starting Server App on port 3003...');
       await startServerApp();
       if (isShutdownRequested()) return;
 
@@ -1705,19 +1705,19 @@ async function initialize(): Promise<void> {
       if (process.env.FLO_E2E_SKIP_OPTIONAL_NETWORK !== '1') {
         // Off in Demo mode: a second certificate authority would force devices to re-trust.
         if (!isDemoMode()) {
-          console.log('[Flo] Starting Secure Network (HTTPS)...');
+          console.log('[CnrPOS] Starting Secure Network (HTTPS)...');
           await startSecureNetwork(republishMdns);
           if (isShutdownRequested()) return;
         }
-        console.log('[Flo] Starting mDNS advertisement...');
+        console.log('[CnrPOS] Starting mDNS advertisement...');
         startMdns();
       }
 
-      console.log('[Flo] Initializing printer...');
+      console.log('[CnrPOS] Initializing printer...');
       await initPrinter();
       if (isShutdownRequested()) return;
 
-      console.log('[Flo] Registering IPC handlers...');
+      console.log('[CnrPOS] Registering IPC handlers...');
       registerIpcHandlers(
         shutdownSignal,
         () => mainWindow,
@@ -1772,7 +1772,7 @@ async function initialize(): Promise<void> {
       runtimeState = 'ready';
       relaunchAttemptGuard.markRuntimeRecovered();
       log.info('[Lifecycle] Runtime is ready');
-      console.log('[Flo] Creating window...');
+      console.log('[CnrPOS] Creating window...');
       void showStatus('welcome');
       createWindow();
       registerPowerMonitorRecovery();
@@ -1799,7 +1799,7 @@ async function initialize(): Promise<void> {
         }, 5000);
       }
 
-      console.log('[Flo] Ready!');
+      console.log('[CnrPOS] Ready!');
       return;
     } catch (error) {
       // The status window may be the only window; closing it must not quit mid-recovery.
@@ -1813,7 +1813,10 @@ async function initialize(): Promise<void> {
             try {
               await runCleanup();
             } catch (cleanupError) {
-              console.error('[Flo] Cleanup after interrupted initialization failed:', cleanupError);
+              console.error(
+                '[CnrPOS] Cleanup after interrupted initialization failed:',
+                cleanupError,
+              );
             }
             return;
           }
@@ -1848,7 +1851,10 @@ async function initialize(): Promise<void> {
             try {
               await runCleanup();
             } catch (cleanupError) {
-              console.error('[Flo] Cleanup after interrupted initialization failed:', cleanupError);
+              console.error(
+                '[CnrPOS] Cleanup after interrupted initialization failed:',
+                cleanupError,
+              );
             }
             return;
           }
@@ -1858,7 +1864,10 @@ async function initialize(): Promise<void> {
           try {
             await runCleanup();
           } catch (cleanupError) {
-            console.error('[Flo] Cleanup after newer-database recovery exit failed:', cleanupError);
+            console.error(
+              '[CnrPOS] Cleanup after newer-database recovery exit failed:',
+              cleanupError,
+            );
           }
           app.exit(0);
           return;
@@ -1872,7 +1881,7 @@ async function initialize(): Promise<void> {
       // A broken demo must not be what every later start tries to open.
       if (liveDirectory) fallBackToLive(liveDirectory);
       log.error('[Lifecycle] Runtime initialization failed:', fatalStartupError);
-      console.error('[Flo] Initialization error:', fatalStartupError);
+      console.error('[CnrPOS] Initialization error:', fatalStartupError);
       const errorDetails = fatalStartupError as { code?: unknown; name?: unknown } | null;
       const expectedShutdownCancellation =
         errorDetails?.code === 'ERR_SHUTDOWN_ABORTED' ||
@@ -1883,7 +1892,7 @@ async function initialize(): Promise<void> {
         try {
           await runCleanup();
         } catch (cleanupError) {
-          console.error('[Flo] Cleanup after interrupted initialization failed:', cleanupError);
+          console.error('[CnrPOS] Cleanup after interrupted initialization failed:', cleanupError);
         }
         return;
       }
@@ -1895,7 +1904,7 @@ async function initialize(): Promise<void> {
             : `Failed to start Flo: ${fatalStartupError}`,
         );
       } catch (dialogError) {
-        console.error('[Flo] Failed to display initialization error dialog:', dialogError);
+        console.error('[CnrPOS] Failed to display initialization error dialog:', dialogError);
       }
 
       // Capture only a safe classification; exception text can contain business data.
@@ -1905,14 +1914,14 @@ async function initialize(): Promise<void> {
           outcome: 'not_applied',
         });
       } catch (diagnosticError) {
-        console.error('[Flo] Failed to capture startup failure:', diagnosticError);
+        console.error('[CnrPOS] Failed to capture startup failure:', diagnosticError);
       }
 
       isQuitting = true;
       try {
         await runCleanup();
       } catch (cleanupError) {
-        console.error('[Flo] Cleanup after initialization failure failed:', cleanupError);
+        console.error('[CnrPOS] Cleanup after initialization failure failed:', cleanupError);
       }
       // Cleanup has settled (or reported its bounded failure) before exiting.
       app.exit(1);
@@ -1945,7 +1954,7 @@ app.whenReady().then(() => {
         runtimeState = 'failed';
         void runCleanup()
           .catch((cleanupError) => {
-            console.error('[Flo] Cleanup after unhandled startup error failed:', cleanupError);
+            console.error('[CnrPOS] Cleanup after unhandled startup error failed:', cleanupError);
           })
           .finally(() => {
             app.exit(1);
@@ -2058,7 +2067,7 @@ const { runCleanup, isShutdownRequested, shutdownSignal } = createShutdownEntryp
   process: process as unknown as ShutdownEntrypointProcess,
   cleanup: async () => {
     log.info('[Lifecycle] Cleanup started');
-    console.log('[Flo] Running cleanup...');
+    console.log('[CnrPOS] Running cleanup...');
     if (shouldShowShutdownStatus()) {
       if (mainWindow && !mainWindow.isDestroyed()) mainWindow.hide();
       void showStatus('closing', true);
@@ -2067,10 +2076,10 @@ const { runCleanup, isShutdownRequested, shutdownSignal } = createShutdownEntryp
       await cleanupCoordinator();
       await holdStatus(SHUTDOWN_MESSAGE_VISIBLE_MS);
       log.info('[Lifecycle] Cleanup completed');
-      console.log('[Flo] Goodbye!');
+      console.log('[CnrPOS] Goodbye!');
     } catch (error) {
       log.error('[Lifecycle] Cleanup failed:', error);
-      console.error('[Flo] Cleanup failed:', error);
+      console.error('[CnrPOS] Cleanup failed:', error);
       throw error;
     }
   },
@@ -2084,15 +2093,15 @@ const { runCleanup, isShutdownRequested, shutdownSignal } = createShutdownEntryp
   },
   isInstallingUpdate: () => isInstallingUpdate,
   reportFailure: (context, error) => {
-    console.error(`[Flo] Cleanup failed before ${context}:`, error);
+    console.error(`[CnrPOS] Cleanup failed before ${context}:`, error);
   },
   getSignalExitCode: () => (startupFailure ? 1 : 0),
   getQuitExitCode: () => (startupFailure ? 1 : 0),
 });
 
 process.on('uncaughtException', (error) => {
-  log.error('[Flo] Uncaught exception:', error);
-  console.error('[Flo] Uncaught exception:', error);
+  log.error('[CnrPOS] Uncaught exception:', error);
+  console.error('[CnrPOS] Uncaught exception:', error);
   if (!isQuitting && !isShutdownRequested()) {
     cloudSync.captureOperationFailure({
       capture_point: 'fc.electron.main.uncaught',
@@ -2103,8 +2112,8 @@ process.on('uncaughtException', (error) => {
 });
 
 process.on('unhandledRejection', (reason) => {
-  log.error('[Flo] Unhandled rejection:', reason);
-  console.error('[Flo] Unhandled rejection:', reason);
+  log.error('[CnrPOS] Unhandled rejection:', reason);
+  console.error('[CnrPOS] Unhandled rejection:', reason);
   if (!isQuitting && !isShutdownRequested()) {
     cloudSync.captureOperationFailure({
       capture_point: 'fc.electron.main.unhandled_rejection',

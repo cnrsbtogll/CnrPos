@@ -1,8 +1,8 @@
 {
   "id": "/server-standalone",
-  "name": "Flo Server App",
-  "short_name": "Flo Server",
-  "description": "Tableside ordering for FloCafe",
+  "name": "CnrPOS Garson",
+  "short_name": "CnrPOS Garson",
+  "description": "CnrPOS Masa Sipariş Uygulaması",
   "start_url": "/server-standalone",
   "display": "standalone",
   "background_color": "#ffffff",

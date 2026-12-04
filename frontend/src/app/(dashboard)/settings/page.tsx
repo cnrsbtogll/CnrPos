@@ -7520,7 +7520,7 @@ export default function SettingsPage() {
                 data-setting-section="about-flocafe"
                 className="bg-card rounded-xl border border-border p-6"
               >
-                <h2 className="font-semibold text-foreground mb-4">{t('aboutFloCafe')}</h2>
+                <h2 className="font-semibold text-foreground mb-4">{t('aboutCnrPOS')}</h2>
                 <p className="text-sm text-muted-foreground mb-3">{t('aboutDescription')}</p>
                 <p className="text-sm text-muted-foreground mb-6">
                   {t('aboutFunding')}{' '}
@@ -7535,7 +7535,7 @@ export default function SettingsPage() {
                 </p>
                 <div className="space-y-3">
                   <a
-                    href="https://github.com/FreeOpenSourcePOS/FloCafe"
+                    href="https://github.com/cnrsbtogll/CnrPos"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-2 text-brand hover:underline"

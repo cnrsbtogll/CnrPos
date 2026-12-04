@@ -8,7 +8,7 @@ const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
   title: 'Flo Server App',
-  description: 'Tableside ordering for FloCafe',
+  description: 'Tableside ordering for CnrPOS',
   // The root manifest starts at /dashboard, which the Server App cannot back.
   manifest: '/server-manifest.json',
 };
