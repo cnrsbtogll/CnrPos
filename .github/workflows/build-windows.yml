@@ -1,7 +1,13 @@
 name: Build Windows Installer
 
 on:
-  workflow_dispatch: # Elle tetikle (GitHub Actions sayfasından "Run workflow" düğmesi)
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: 'Build alınacak branch'
+        required: true
+        default: 'development'
+        type: string
 
 jobs:
   build-win:
@@ -10,6 +16,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.branch }}
 
       - uses: actions/setup-node@v4
         with:
